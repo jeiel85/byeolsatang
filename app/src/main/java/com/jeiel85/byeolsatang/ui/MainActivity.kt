@@ -241,7 +241,7 @@ private fun Play(gathering: Gathering, sound: Sound, soundOn: Boolean, setSound:
             Tool(Icons.Outlined.GridView, "다 채운 병 보기", shelf.ink, album)
         }
         // What the jar still wants: the kind, and how many of how many are in.
-        Row(Modifier.padding(top = 60.dp).fillMaxWidth(if (wide) .58f else 1f).height(44.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(top = 60.dp).fillMaxWidth(if (wide && finished) .58f else 1f).height(44.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             for ((kind, many) in jar.wanted) {
                 val got = if (version >= 0) minOf(gathering.got(kind), many) else 0
                 Row(Modifier.padding(end = 18.dp).semantics(mergeDescendants = true) { contentDescription = "병에 담을 ${NAMES[kind]} ${many}개 중 ${got}개" }, verticalAlignment = Alignment.CenterVertically) {
