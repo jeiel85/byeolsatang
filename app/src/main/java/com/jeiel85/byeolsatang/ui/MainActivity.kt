@@ -104,8 +104,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("한 줄씩 맞추다 보면 병이 차올라요.", "달콤한 건 천천히 모아도 좋아요.", "막히면 사탕이 알아서 섞여요.", "반짝이는 사탕은 아껴 두어도 돼요.", "오늘 몫의 달콤함을 다 모았어요.")
-
 private class Fly(var at: Offset, val speed: Offset, var life: Float, val size: Float, val beat: Float)
 
 @Composable
@@ -259,7 +257,7 @@ private fun Play(gathering: Gathering, sound: Sound, soundOn: Boolean, setSound:
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).background(shelf.ground.copy(alpha = .88f)).padding(24.dp)) {
                 Text("${gathering.count}번 옮겨\n병을 다 채웠어요", color = shelf.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text(WORDS[jar.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = shelf.ink, fontSize = 16.sp)
+                Spacer(Modifier.height(20.dp))
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(shelf.ink, shelf.ground)) { Text("다음 병으로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }
