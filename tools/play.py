@@ -106,6 +106,11 @@ shot("1-start")
 cells, wide, tall = tray(); first = kinds(cells)
 check((wide, tall) == (6, 7) and len(cells) == 42, f"the first tray is {wide} by {tall} and tells of {len(cells)} sweets")
 check(not lined(first) and len(set(first.values())) == 4, "four kinds lie on it, and no three of a kind in a line")
+def full(xml=None):
+    """Whether the jar is full. It can be a few seconds before the screen has shown the last sweets falling and says so: there is then no move left to make,
+    so the numbers on the jar are read as well."""
+    xml = xml or screen(); asked = wanted(xml)
+    return "다음 병으로" in xml or bool(asked and all(got >= of for got, of in asked.values()))
 goal = wanted(); check(len(goal) == 1 and list(goal.values()) == [(0, 17)], f"the jar asks for seventeen of one kind ({goal})")
 good = [m for m in changes(cells) if m[0]]; idle = [m for m in changes(cells) if not m[0]]
 check(bool(good) and bool(idle), f"{len(good)} changes would make a line and {len(idle)} would not")
@@ -130,9 +135,7 @@ last = first
 for turn in range(6):
     def fresh():
         xml = screen()
-        # The jar can be full a moment before the screen has shown the last sweets falling and says so: there is then no move left to make.
-        asked = wanted(xml)
-        if "다음 병으로" in xml or (asked and all(got >= of for got, of in asked.values())): return "done"
+        if full(xml): return "done"
         c, w, h = tray(xml); k = kinds(c)
         return c if len(c) == w * h and not lined(k) and k != last else None
     cells = wait(fresh, 10)
@@ -154,7 +157,7 @@ tap((540, 2400 - low - 24 * D - 28 * D)); time.sleep(1.5); check(lambda: number(
 for n in (2, 7, 12, 16, 22, 26):
     start(n)
     for _ in range(9): tap(bulb)
-    check(lambda: len(steps()) == 9 or "다음 병으로" in screen(), f"nine presses of help were nine moves in jar {n} ({','.join(steps())})")
+    check(lambda: len(steps()) == 9 or full(), f"nine presses of help were nine moves in jar {n}, or filled it ({','.join(steps())})", 12)
     time.sleep(2.5); shot(f"jar-{n:02d}")
 start(14); tap((1080 - 8 * D - 24 * D, top + 30 * D)); time.sleep(6); shot("4-album")
 for size in ("2400x1080", "1080x420", "420x1080"):  # a phone on its side, and a sliver of a split screen both ways
